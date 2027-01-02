@@ -1,0 +1,28 @@
+[package]
+name = "outpost-launcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[features]
+default = []
+# Development/testing-only username-based Offline Profiles.
+# Disabled by default and never enabled for public release packaging.
+dev-offline-profiles = ["outpost-launcher-core/dev-offline-profiles"]
+
+[[bin]]
+name = "outpost-launcher"
+path = "src/main.rs"
+
+[dependencies]
+outpost-shared.workspace = true
+outpost-authentication.workspace = true
+outpost-launcher-core.workspace = true
+bevy.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+uuid.workspace = true

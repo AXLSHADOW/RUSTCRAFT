@@ -1,0 +1,9 @@
+[package]
+name = "outpost-modding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+outpost-shared.workspace = true
+serde.workspace = true

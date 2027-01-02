@@ -1,0 +1,28 @@
+# Build & distribution outputs
+/target/
+/dist/
+
+# Secrets & local environment files
+/.env
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Local user data, accounts & saves
+worlds/
+accounts.json
+offline_profiles.json
+outpost_config.json
+
+# Temporary logs & partial artifacts
+*.log
+*.part
+*.tmp
+.git-branch-backup.txt
+
+# OS & editor metadata
+Thumbs.db
+.DS_Store

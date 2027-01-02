@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shared",
+    "crates/core",
+    "crates/authentication",
+    "crates/modding",
+    "crates/content",
+    "crates/downloads",
+    "crates/updater",
+    "crates/instances",
+    "crates/launcher-core",
+    "launcher/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1.11", features = ["v4", "v5", "serde"] }
+sha2 = "0.10"
+hex = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
+tokio = { version = "1.42", features = ["rt-multi-thread", "macros", "fs", "io-util", "net", "sync", "time", "signal"] }
+bevy = { version = "0.20.1" }
+
+# Internal launcher crates
+outpost-shared = { path = "crates/shared" }
+outpost-core = { path = "crates/core" }
+outpost-authentication = { path = "crates/authentication" }
+outpost-downloads = { path = "crates/downloads" }
+outpost-instances = { path = "crates/instances" }
+outpost-launcher-core = { path = "crates/launcher-core" }
+
+# Keep development builds compact and prevent unbounded incremental cache growth.
+[profile.dev]
+debug = 0
+opt-level = 1
+incremental = false
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 2
+
+# Maximum runtime performance, smaller native EXE, and faster cold startup.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+incremental = false

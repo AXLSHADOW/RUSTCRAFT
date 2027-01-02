@@ -1,0 +1,5 @@
+# Keep Cargo build artifacts outside the repository so the working tree
+# remains compact and free of multi-gigabyte debug/release build folders.
+# Override anytime with the CARGO_TARGET_DIR environment variable.
+[build]
+target-dir = "../OUTPOST-BUILD"

@@ -1,0 +1,11 @@
+[package]
+name = "outpost-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+outpost-shared.workspace = true
+serde.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,30 @@
+[package]
+name = "outpost-launcher-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Development/testing-only username-based Offline Profiles.
+# Disabled by default and never enabled for public release packaging.
+dev-offline-profiles = []
+
+[dependencies]
+outpost-shared.workspace = true
+outpost-core.workspace = true
+outpost-authentication.workspace = true
+outpost-instances.workspace = true
+outpost-downloads.workspace = true
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "http2"] }
+sha1 = "0.10"
+sha2.workspace = true
+flate2 = "1.1"
+hex.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+chrono.workspace = true
